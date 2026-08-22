@@ -2,6 +2,8 @@ from datetime import date
 
 from src.dominio.prontidao import prontidao_de_servico
 
+import pytest
+
 ANCORAS = {
     "amarela": date(2026, 1, 1),
     "azul": date(2026, 1, 2),
@@ -24,3 +26,7 @@ def test_data_anterior_a_ancora():
 
 def test_virada_de_ano():
     assert prontidao_de_servico(date(2025, 12, 31), ANCORAS) == "verde"
+
+def teste_sem_ancoras():
+    with pytest.raises(ValueError):
+        prontidao_de_servico(date(2026, 1, 1), {})

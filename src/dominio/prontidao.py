@@ -22,11 +22,10 @@ def prontidao_de_servico(dia: date, ancoras: dict[str, date]) -> str:
     .. verifica se resto == 0
     ...atribui a resultado a variavel cor
     . retorna o resultado
-    EXCECAO: 
+    EXCECAO: levanta ValueError quando nenhuma cor bate.
     """
-    resultado = ""
     for cor, data in ancoras.items():
         resto = (dia - data).days % CICLO
         if resto == 0:
-            resultado = cor
-    return resultado
+            return cor
+    raise ValueError(f"dia não encontrado: {dia}")
